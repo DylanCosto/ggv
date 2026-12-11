@@ -5,8 +5,10 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+repository.workspace = true
+readme.workspace = true
 # Stamps the commit and target into the binary (--version, About, bug reports).
-build = "../../scripts/build_identity.rs"
+build = "build.rs"
 
 [[bin]]
 name = "ggv-desktop"
@@ -40,3 +42,6 @@ windows-sys = { version = "0.61", features = ["Win32_System_Console"] }
 # Windows console attach in main.rs).
 unsafe_code = "deny"
 
+
+[build-dependencies]
+serde_json.workspace = true

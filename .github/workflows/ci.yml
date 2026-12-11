@@ -29,6 +29,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      - name: Check that both binary crates stamp the same build information
+        if: runner.os == 'Linux'
+        run: cmp crates/ggv-cli/build.rs crates/ggv-desktop/build.rs
       - name: Desktop build dependencies (Linux)
         if: runner.os == 'Linux'
         run: |
