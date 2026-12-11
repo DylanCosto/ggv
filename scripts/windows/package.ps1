@@ -15,7 +15,7 @@ $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 Push-Location $root
 try {
     if (-not $NoBuild) {
-        cargo build --release --locked -p ggv-cli -p ggv-desktop
+        cargo build --release --locked --bins
         if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
     }
     $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path $root 'target' }

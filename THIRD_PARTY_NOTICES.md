@@ -12,12 +12,12 @@ Licence 1.0), Hack (MIT, with Bitstream Vera and DejaVu notices), Noto Emoji (SI
 
 Data: GGV embeds a compact copy of the MANE GRCh38 v1.5 summary (Matched Annotation from NCBI and
 EMBL-EBI; RefSeq and Ensembl transcript ids with their MANE Select / MANE Plus Clinical status, in
-`crates/ggv-annot/data/mane-grch38-v1.5.tsv.gz`), used to pick each gene's main transcript. MANE is
+`src/annot/data/mane-grch38-v1.5.tsv.gz`), used to pick each gene's main transcript. MANE is
 a public-domain resource from NCBI and EMBL-EBI (https://www.ncbi.nlm.nih.gov/refseq/MANE/).
 
 The table covers normal dependencies of both binaries for Linux x86-64, Windows x64
 and macOS on Intel and Apple silicon. Refresh it with `cargo tree --target TARGET
--e normal -p ggv-desktop -p ggv-cli --prefix none --format "{p}|{l}|{r}"` for each target.
+-e normal -p ggv --prefix none --format "{p}|{l}|{r}"` for each target.
 
 ## Licenses at a glance
 

@@ -29,7 +29,7 @@ Sources (public):
 - Reference: `https://hgdownload.soe.ucsc.edu/goldenPath/hg38/chromosomes/chr20.fa.gz`.
 - Genes: `https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/genes/hg38.ncbiRefSeq.gtf.gz`.
 
-Used by `crates/ggv-layout/tests/long_reads.rs`. To look at it:
+Used by `tests/long_reads.rs`. To look at it:
 
 ```sh
 ggv-desktop tests/data/hg002-revio/HG002.revio.slices.bam -f tests/data/hg002-revio/GRCh38.chr20.slices.fa.gz \

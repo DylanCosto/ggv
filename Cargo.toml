@@ -1,34 +1,56 @@
-[workspace]
-members = ["crates/ggv-model", "crates/ggv-io", "crates/ggv-query", "crates/ggv-annot", "crates/ggv-layout", "crates/ggv-render", "crates/ggv-cli", "crates/ggv-desktop"]
-exclude = ["vendor"]
-resolver = "3"
-
-[workspace.package]
-version = "0.9.3"
+[package]
+name = "ggv"
+version = "0.9.4"
 edition = "2024"
 rust-version = "1.91.0"
 license = "MIT"
 repository = "https://github.com/DylanCosto/ggv"
+description = "Graphic Genome Viewer, a desktop viewer and command-line tool for local genomic data"
 readme = "README.md"
+keywords = ["genomics", "viewer", "bioinformatics", "bam", "vcf"]
+categories = ["science::bioinformatics", "command-line-utilities"]
+include = ["src/**", "build.rs", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "examples/**", "tests/**"]
+default-run = "ggv"
 
-[workspace.dependencies]
-ggv-model = { path = "crates/ggv-model", version = "=0.9.3" }
-ggv-io = { path = "crates/ggv-io", version = "=0.9.3" }
-ggv-query = { path = "crates/ggv-query", version = "=0.9.3" }
-ggv-annot = { path = "crates/ggv-annot", version = "=0.9.3" }
-ggv-layout = { path = "crates/ggv-layout", version = "=0.9.3" }
-ggv-render = { path = "crates/ggv-render", version = "=0.9.3" }
+[[bin]]
+name = "ggv"
+path = "src/bin/ggv/main.rs"
 
-pasta = { package = "pasta-hts", version = "0.9.1" }
+[[bin]]
+name = "ggv-desktop"
+path = "src/bin/ggv-desktop/main.rs"
+required-features = ["desktop"]
 
+[features]
+default = ["desktop"]
+desktop = ["dep:bytemuck", "dep:eframe", "dep:mimalloc", "dep:rfd", "dep:windows-sys"]
+
+[dependencies]
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+memchr = "2"
+pasta = { package = "pasta-hts", version = "0.9.1" }
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"
 thiserror = "2"
+tiny-skia = "0.12"
 
-[workspace.lints.rust]
-unsafe_code = "forbid"
+# Desktop-only dependencies.
+bytemuck = { version = "1.25", features = ["derive"], optional = true }
+eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "wgpu", "x11", "wayland"], optional = true }
+mimalloc = { version = "0.1", optional = true }
+rfd = { version = "0.17", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Console"], optional = true }
+
+[build-dependencies]
+serde_json = "1"
+
+[lints.rust]
+# The Windows desktop entry point allows one audited console attach.
+unsafe_code = "deny"
 
 [profile.release]
 codegen-units = 1

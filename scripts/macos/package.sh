@@ -19,7 +19,7 @@ target="${CARGO_TARGET_DIR:-$root/target}"
 version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
 
 if [[ "${1:-}" == "--native" ]]; then
-  cargo build --release --locked -p ggv-cli -p ggv-desktop
+  cargo build --release --locked --bins
   arch="$(uname -m)"
   name="ggv-$version-macos-$arch"
   bins=("$target/release")
@@ -28,7 +28,7 @@ else
   rustup target add "${targets[@]}"
   for t in "${targets[@]}"; do
     # Runs on macOS 11 and later.
-    MACOSX_DEPLOYMENT_TARGET=11.0 cargo build --release --locked -p ggv-cli -p ggv-desktop --target "$t"
+    MACOSX_DEPLOYMENT_TARGET=11.0 cargo build --release --locked --bins --target "$t"
   done
   name="ggv-$version-macos-universal"
   bins=("$target/aarch64-apple-darwin/release" "$target/x86_64-apple-darwin/release")
