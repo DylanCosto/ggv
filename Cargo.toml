@@ -4,21 +4,22 @@ exclude = ["vendor"]
 resolver = "3"
 
 [workspace.package]
-version = "0.9.2"
+version = "0.9.3"
 edition = "2024"
 rust-version = "1.91.0"
 license = "MIT"
+repository = "https://github.com/DylanCosto/ggv"
+readme = "README.md"
 
 [workspace.dependencies]
-ggv-model = { path = "crates/ggv-model" }
-ggv-io = { path = "crates/ggv-io" }
-ggv-query = { path = "crates/ggv-query" }
-ggv-annot = { path = "crates/ggv-annot" }
-ggv-layout = { path = "crates/ggv-layout" }
-ggv-render = { path = "crates/ggv-render" }
+ggv-model = { path = "crates/ggv-model", version = "=0.9.3" }
+ggv-io = { path = "crates/ggv-io", version = "=0.9.3" }
+ggv-query = { path = "crates/ggv-query", version = "=0.9.3" }
+ggv-annot = { path = "crates/ggv-annot", version = "=0.9.3" }
+ggv-layout = { path = "crates/ggv-layout", version = "=0.9.3" }
+ggv-render = { path = "crates/ggv-render", version = "=0.9.3" }
 
-# pasta 0.2.0 (public; not on crates.io, where the name belongs to another crate).
-pasta = { git = "https://github.com/DylanCosto/pasta", rev = "3b67f2af99df1caaeb1962e4708d2b3b238f246b", version = "0.9.0" }
+pasta = { package = "pasta-hts", version = "0.9.1" }
 
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }

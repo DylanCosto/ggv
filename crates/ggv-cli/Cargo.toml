@@ -5,8 +5,10 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+repository.workspace = true
+readme.workspace = true
 # Stamps the commit and target into the binary (--version, About, bug reports).
-build = "../../scripts/build_identity.rs"
+build = "build.rs"
 
 [[bin]]
 name = "ggv"
@@ -22,6 +24,9 @@ ggv-query.workspace = true
 ggv-layout.workspace = true
 ggv-render.workspace = true
 serde.workspace = true
+serde_json.workspace = true
+
+[build-dependencies]
 serde_json.workspace = true
 
 [lints]

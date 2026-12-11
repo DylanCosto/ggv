@@ -33,6 +33,13 @@ with your build details and a small public example.
 ## Installation
 
 Packages are on the [Releases](https://github.com/DylanCosto/ggv/releases/latest) page.
+To build the command-line tool or the desktop app from crates.io with Rust 1.91 or newer,
+choose the corresponding package.
+
+```sh
+cargo install --locked ggv-cli --version 0.9.3
+cargo install --locked ggv-desktop --version 0.9.3
+```
 
 | System | Package | Requirements |
 |---|---|---|
