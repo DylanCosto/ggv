@@ -1383,104 +1383,23 @@ dependencies = [
 ]
 
 [[package]]
-name = "ggv-annot"
-version = "0.9.3"
-dependencies = [
- "flate2",
- "ggv-io",
- "ggv-model",
- "memchr",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "ggv-cli"
-version = "0.9.3"
-dependencies = [
- "anyhow",
- "clap",
- "ggv-annot",
- "ggv-io",
- "ggv-layout",
- "ggv-model",
- "ggv-query",
- "ggv-render",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "ggv-desktop"
-version = "0.9.3"
+name = "ggv"
+version = "0.9.4"
 dependencies = [
  "anyhow",
  "bytemuck",
  "clap",
  "eframe",
  "flate2",
- "ggv-annot",
- "ggv-io",
- "ggv-layout",
- "ggv-model",
- "ggv-query",
- "ggv-render",
+ "memchr",
  "mimalloc",
+ "pasta-hts",
  "rfd",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
  "tiny-skia",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "ggv-io"
-version = "0.9.3"
-dependencies = [
- "flate2",
- "ggv-model",
- "pasta-hts",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "ggv-layout"
-version = "0.9.3"
-dependencies = [
- "ggv-io",
- "ggv-model",
- "ggv-query",
- "serde",
-]
-
-[[package]]
-name = "ggv-model"
-version = "0.9.3"
-dependencies = [
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "ggv-query"
-version = "0.9.3"
-dependencies = [
- "ggv-io",
- "ggv-model",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "ggv-render"
-version = "0.9.3"
-dependencies = [
- "ggv-io",
- "ggv-layout",
- "ggv-model",
- "tiny-skia",
 ]
 
 [[package]]

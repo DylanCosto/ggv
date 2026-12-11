@@ -33,13 +33,15 @@ with your build details and a small public example.
 ## Installation
 
 Packages are on the [Releases](https://github.com/DylanCosto/ggv/releases/latest) page.
-To build the command-line tool or the desktop app from crates.io with Rust 1.91 or newer,
-choose the corresponding package.
+One [Cargo package](https://crates.io/crates/ggv) installs the desktop app and the
+`ggv` command, including the MCP server. With Rust 1.91 or newer, run
 
 ```sh
-cargo install --locked ggv-cli --version 0.9.3
-cargo install --locked ggv-desktop --version 0.9.3
+cargo install --locked ggv
 ```
+
+For a CLI-only installation without the desktop dependencies, use
+`cargo install --locked ggv --no-default-features --bin ggv`.
 
 | System | Package | Requirements |
 |---|---|---|
@@ -213,7 +215,7 @@ reference.
 Requires Rust 1.91 or newer.
 
 ```sh
-cargo build --release -p ggv-cli -p ggv-desktop
+cargo build --release --bins
 ```
 
 This produces `target/release/ggv` and `target/release/ggv-desktop`. Release packaging scripts

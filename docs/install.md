@@ -63,7 +63,7 @@ download it and print commands to try. **Commands → About GGV** shows the exac
 unless you tick full paths) for bug reports; nothing is sent anywhere. Evidence reports end
 with a Provenance section: the build, reference, files and read filters that produced them.
 
-**From source** (Rust 1.91+): `cargo build --release -p ggv-cli -p ggv-desktop`, or package as the
+**From source** (Rust 1.91+): `cargo build --release --bins`, or package as the
 release does: `scripts/windows/package.ps1`, `scripts/linux/package.sh`, `scripts/macos/package.sh`
 (`--native` for this Mac's architecture only). From a checkout, `scripts/linux/install.sh` builds
 and installs in one step.

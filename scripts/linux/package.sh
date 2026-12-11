@@ -13,7 +13,7 @@ set -eu
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
 if [ "${1:-}" != "--no-build" ]; then
-    cargo build --release --locked -p ggv-cli -p ggv-desktop
+    cargo build --release --locked --bins
 fi
 target="${CARGO_TARGET_DIR:-$root/target}/release"
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)

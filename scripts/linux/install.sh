@@ -73,7 +73,7 @@ if [ -x "$here/ggv" ] && [ -x "$here/ggv-desktop" ]; then
 else
     root=$(cd "$here/../.." && pwd)
     if [ "${1:-}" != "--no-build" ]; then
-        (cd "$root" && cargo build --release -p ggv-cli -p ggv-desktop)
+        (cd "$root" && cargo build --release --bins)
     fi
     target="${CARGO_TARGET_DIR:-$root/target}/release"
 fi
