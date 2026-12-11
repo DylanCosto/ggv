@@ -7,3 +7,8 @@
 *.gzi binary
 *.tbi binary
 *.fai text eol=lf
+
+# Exclude packaging, installer and test scripts. Keep the desktop shader in the language totals.
+scripts/**/*.sh linguist-detectable=false
+scripts/**/*.ps1 linguist-detectable=false
+scripts/*.py linguist-detectable=false
