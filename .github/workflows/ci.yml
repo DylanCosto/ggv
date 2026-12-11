@@ -40,6 +40,12 @@ jobs:
       - name: Test
         # Tests that need large local data (GGV_TEST_* variables) skip themselves.
         run: cargo test --workspace --locked
+      - name: Compare displayed coverage with the query engine on the bundled demo
+        env:
+          GGV_TEST_BAM: ${{ github.workspace }}/tests/data/hg002-revio/HG002.revio.slices.bam
+          GGV_TEST_REF: ${{ github.workspace }}/tests/data/hg002-revio/GRCh38.chr20.slices.fa.gz
+          GGV_TEST_REGIONS: "chr20:31160000-31190000,chr20:58870000-58900000"
+        run: cargo test --locked -p ggv-layout --test coverage_parity -- coverage_from_reads_matches_pileup binned_fast_path_matches_per_base --nocapture
       - name: CLI and MCP smoke test
         shell: bash
         run: |

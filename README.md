@@ -17,7 +17,10 @@ carrying the deletion are all on haplotype 1. This locus is the first step of th
 ## Status
 
 Version 0.9 is a beta. It reads local files only. GGV displays and counts what is in the input
-files; it does not call variants.
+files; it does not call variants. In v0.9.2, shown soft clips can overlap adjacent
+reads. The [fix for issue 4](https://github.com/DylanCosto/ggv/issues/4) is included in builds
+from commit `769e346` onward. Please [report problems](https://github.com/DylanCosto/ggv/issues/new?template=bug_report.yml)
+with your build details and a small public example.
 
 ## Components
 
